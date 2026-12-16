@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ripplestudio.media — A media archive: one shore, painted daily</title>
+<meta name="description" content="A media archive: one shore, painted daily. The Daily Shore wallpapers and the Shore Village, in motion.">
+<style>
+  :root{
+    --bg:#0d1026;
+    --bg-deep:#080a1c;
+    --surface:#161a38;
+    --surface-2:#1d2145;
+    --border:#2c3160;
+    --text:#e8e9f5;
+    --muted:#a6a9c9;
+    --accent:#b9c4ff;
+    --accent-soft:#8fa0e8;
+    --moon:#f2ead0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 500px at 78% -8%, rgba(185,196,255,.14), transparent 60%),
+      radial-gradient(900px 600px at 10% 110%, rgba(64,84,180,.16), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+    color:var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height:1.55;
+    min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  header{
+    text-align:center;
+    padding:72px 16px 40px;
+  }
+  .moon{
+    width:54px;height:54px;margin:0 auto 22px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #fffbe9, var(--moon) 55%, #d9cfa5);
+    box-shadow:0 0 44px 10px rgba(242,234,208,.22), 0 0 120px 30px rgba(185,196,255,.10);
+  }
+  h1{
+    margin:0;
+    font-size:clamp(2rem, 5vw, 3.1rem);
+    font-weight:normal;
+    letter-spacing:.02em;
+  }
+  h1 .tld{color:var(--accent)}
+  .subtitle{
+    margin:14px auto 0;
+    max-width:560px;
+    color:var(--muted);
+    font-style:italic;
+    font-size:clamp(1rem, 2.4vw, 1.2rem);
+  }
+  .rule{
+    width:120px;height:1px;margin:34px auto 0;
+    background:linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  }
+  section{margin-top:56px}
+  h2{
+    font-size:clamp(1.4rem, 3vw, 1.8rem);
+    font-weight:normal;
+    margin:0 0 6px;
+    color:var(--text);
+  }
+  .section-note{color:var(--muted);font-style:italic;margin:0 0 26px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:22px;
+  }
+  figure{
+    margin:0;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:9/16;
+    object-fit:cover;
+    background:var(--surface-2);
+  }
+  figcaption{
+    padding:14px 16px 16px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 14px;
+  }
+  .caption{font-size:.98rem}
+  .download{
+    color:var(--accent);
+    text-decoration:none;
+    font-size:.88rem;
+    white-space:nowrap;
+    border-bottom:1px dotted var(--accent-soft);
+  }
+  .download:hover,.download:focus{color:var(--moon);border-bottom-color:var(--moon)}
+  .video-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    max-width:760px;
+  }
+  .video-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#000;
+  }
+  .video-card figcaption{display:block}
+  .video-card .caption{display:block}
+  footer{
+    margin-top:80px;
+    padding-top:26px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:var(--muted);
+    font-size:.95rem;
+  }
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent-soft)}
+  footer a:hover,footer a:focus{color:var(--moon);border-bottom-color:var(--moon)}
+  footer .small{margin-top:10px;font-size:.85rem;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="moon" aria-hidden="true"></div>
+    <h1>ripplestudio<span class="tld">.media</span></h1>
+    <p class="subtitle">A media archive: one shore, painted daily</p>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section aria-labelledby="daily-shore">
+      <h2 id="daily-shore">The Daily Shore</h2>
+      <p class="section-note">One night shore at Longueuil, repainted each morning for the day&rsquo;s weather. Newest first.</p>
+      <div class="grid">
+
+        <figure>
+          <img src="images/shore-2026-12-16.webp" alt="Painterly night shore under snow showers, 16 December 2026" loading="lazy">
+          <figcaption>
+            <span class="caption">Daily Shore &mdash; Wed 16 Dec 2026, snow showers</span>
+            <a class="download" href="images/shore-2026-12-16.webp" download>Download full image</a>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/shore-2026-12-15.webp" alt="Night shore under an overcast, mild sky, 15 December 2026" loading="lazy">
+          <figcaption>
+            <span class="caption">Daily Shore &mdash; Tue 15 Dec 2026, overcast and mild</span>
+            <a class="download" href="images/shore-2026-12-15.webp" download>Download full image</a>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/shore-2026-12-14.webp" alt="Night shore in the rain, 14 December 2026" loading="lazy">
+          <figcaption>
+            <span class="caption">Daily Shore &mdash; Mon 14 Dec 2026, rain</span>
+            <a class="download" href="images/shore-2026-12-14.webp" download>Download full image</a>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/shore-almanac-first.webp" alt="The first Shore Almanac wallpaper, 13 December 2026" loading="lazy">
+          <figcaption>
+            <span class="caption">The first Shore Almanac wallpaper &mdash; 13 Dec 2026</span>
+            <a class="download" href="images/shore-almanac-first.webp" download>Download full image</a>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/shore-dock-blend.webp" alt="Night shore wallpaper blended for the phone dock, 13 December 2026" loading="lazy">
+          <figcaption>
+            <span class="caption">Dock-blend edition &mdash; 13 Dec 2026</span>
+            <a class="download" href="images/shore-dock-blend.webp" download>Download full image</a>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="shore-village">
+      <h2 id="shore-village">The Shore Village</h2>
+      <p class="section-note">The village, in motion.</p>
+      <figure class="video-card">
+        <video controls preload="metadata" src="video/shore-village.mp4">
+          Your browser does not support the video element.
+        </video>
+        <figcaption>
+          <span class="caption">The Shore Village, in motion &mdash; David with the congregation, watching for Ron&rsquo;s sail</span>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <p>See also <a href="https://ripplestudio.art">the wardrobe archive</a> at ripplestudio.art</p>
+    <p class="small">ripplestudio.media &mdash; one shore, painted daily.</p>
+  </footer>
+
+</div>
+</body>
+</html>
