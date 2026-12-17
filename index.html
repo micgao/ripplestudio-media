@@ -34,10 +34,14 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
   header{
     text-align:center;
-    padding:72px 16px 40px;
+    padding:18px 16px 22px;
   }
   .moon{
-    width:54px;height:54px;margin:0 auto 22px;border-radius:50%;
+    position:sticky;
+    top:14px;
+    z-index:10;
+    pointer-events:none;
+    width:54px;height:54px;margin:26px auto 14px;border-radius:50%;
     background:radial-gradient(circle at 38% 34%, #fffbe9, var(--moon) 55%, #d9cfa5);
     box-shadow:0 0 44px 10px rgba(242,234,208,.22), 0 0 120px 30px rgba(185,196,255,.10);
   }
@@ -56,10 +60,10 @@
     font-size:clamp(1rem, 2.4vw, 1.2rem);
   }
   .rule{
-    width:120px;height:1px;margin:34px auto 0;
+    width:120px;height:1px;margin:22px auto 0;
     background:linear-gradient(90deg, transparent, var(--accent-soft), transparent);
   }
-  section{margin-top:56px}
+  section{margin-top:34px}
   h2{
     font-size:clamp(1.4rem, 3vw, 1.8rem);
     font-weight:normal;
@@ -181,7 +185,7 @@
   .video-card figcaption{display:block}
   .video-card .caption{display:block}
   footer{
-    margin-top:80px;
+    margin-top:56px;
     padding-top:26px;
     border-top:1px solid var(--border);
     text-align:center;
@@ -196,8 +200,9 @@
 <body>
 <div class="wrap">
 
+  <div class="moon" aria-hidden="true"></div>
+
   <header>
-    <div class="moon" aria-hidden="true"></div>
     <h1>ripplestudio<span class="tld">.media</span></h1>
     <p class="subtitle">A media archive: one shore, painted daily</p>
     <div class="rule" aria-hidden="true"></div>
