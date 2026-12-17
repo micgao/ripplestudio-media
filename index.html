@@ -67,11 +67,14 @@
     color:var(--text);
   }
   .section-note{color:var(--muted);font-style:italic;margin:0 0 26px}
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
-    gap:22px;
+
+  .carousel{max-width:430px;margin:0 auto}
+  .stage{overflow:hidden;border-radius:14px}
+  .track{
+    display:flex;
+    transition:transform 0.45s cubic-bezier(0.3, 1.12, 0.4, 1);
   }
+  .slide{min-width:100%}
   figure{
     margin:0;
     background:var(--surface);
@@ -80,6 +83,7 @@
     overflow:hidden;
     box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
+  .slide figure{border-radius:0;border:none;box-shadow:none}
   figure img{
     display:block;
     width:100%;
@@ -105,6 +109,61 @@
     border-bottom:1px dotted var(--accent-soft);
   }
   .download:hover,.download:focus{color:var(--moon);border-bottom-color:var(--moon)}
+
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:20px;
+    padding:0 2px;
+  }
+  .nav-btn{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--accent);
+    width:46px;height:46px;
+    border-radius:50%;
+    font-size:1.25rem;
+    line-height:1;
+    cursor:pointer;
+    transition:border-color .2s ease, color .2s ease, transform .15s ease;
+  }
+  .nav-btn:hover{border-color:var(--accent-soft);color:var(--moon)}
+  .nav-btn:active{transform:scale(.94)}
+  .counter{
+    font-size:.8rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .thumbs{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:24px;
+  }
+  .thumbs button{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--surface);
+    padding:3px;
+    border-radius:8px;
+    cursor:pointer;
+    opacity:.5;
+    transition:opacity .2s ease, border-color .2s ease;
+  }
+  .thumbs button:hover{opacity:.85}
+  .thumbs button.active{opacity:1;border-color:var(--accent-soft)}
+  .thumbs img{
+    display:block;
+    width:40px;height:64px;
+    object-fit:cover;
+    border-radius:5px;
+    background:var(--surface-2);
+  }
+
   .video-card{
     background:var(--surface);
     border:1px solid var(--border);
@@ -148,48 +207,71 @@
     <section aria-labelledby="daily-shore">
       <h2 id="daily-shore">The Daily Shore</h2>
       <p class="section-note">One night shore at Longueuil, repainted each morning for the day&rsquo;s weather. Newest first.</p>
-      <div class="grid">
 
-        <figure>
-          <img src="images/shore-2026-12-16.webp" alt="Painterly night shore under snow showers, 16 December 2026" loading="lazy">
-          <figcaption>
-            <span class="caption">Daily Shore &mdash; Wed 16 Dec 2026, snow showers</span>
-            <a class="download" href="images/shore-2026-12-16.webp" download>Download full image</a>
-          </figcaption>
-        </figure>
+      <div class="carousel" id="carousel">
+        <div class="stage">
+          <div class="track" id="track">
 
-        <figure>
-          <img src="images/shore-2026-12-15.webp" alt="Night shore under an overcast, mild sky, 15 December 2026" loading="lazy">
-          <figcaption>
-            <span class="caption">Daily Shore &mdash; Tue 15 Dec 2026, overcast and mild</span>
-            <a class="download" href="images/shore-2026-12-15.webp" download>Download full image</a>
-          </figcaption>
-        </figure>
+            <div class="slide">
+              <figure>
+                <img src="images/shore-2026-12-16.webp" alt="Painterly night shore under snow showers, 16 December 2026" loading="lazy">
+                <figcaption>
+                  <span class="caption">Daily Shore &mdash; Wed 16 Dec 2026, snow showers</span>
+                  <a class="download" href="images/shore-2026-12-16.webp" download>Download full image</a>
+                </figcaption>
+              </figure>
+            </div>
 
-        <figure>
-          <img src="images/shore-2026-12-14.webp" alt="Night shore in the rain, 14 December 2026" loading="lazy">
-          <figcaption>
-            <span class="caption">Daily Shore &mdash; Mon 14 Dec 2026, rain</span>
-            <a class="download" href="images/shore-2026-12-14.webp" download>Download full image</a>
-          </figcaption>
-        </figure>
+            <div class="slide">
+              <figure>
+                <img src="images/shore-2026-12-15.webp" alt="Night shore under an overcast, mild sky, 15 December 2026" loading="lazy">
+                <figcaption>
+                  <span class="caption">Daily Shore &mdash; Tue 15 Dec 2026, overcast and mild</span>
+                  <a class="download" href="images/shore-2026-12-15.webp" download>Download full image</a>
+                </figcaption>
+              </figure>
+            </div>
 
-        <figure>
-          <img src="images/shore-almanac-first.webp" alt="The first Shore Almanac wallpaper, 13 December 2026" loading="lazy">
-          <figcaption>
-            <span class="caption">The first Shore Almanac wallpaper &mdash; 13 Dec 2026</span>
-            <a class="download" href="images/shore-almanac-first.webp" download>Download full image</a>
-          </figcaption>
-        </figure>
+            <div class="slide">
+              <figure>
+                <img src="images/shore-2026-12-14.webp" alt="Night shore in the rain, 14 December 2026" loading="lazy">
+                <figcaption>
+                  <span class="caption">Daily Shore &mdash; Mon 14 Dec 2026, rain</span>
+                  <a class="download" href="images/shore-2026-12-14.webp" download>Download full image</a>
+                </figcaption>
+              </figure>
+            </div>
 
-        <figure>
-          <img src="images/shore-dock-blend.webp" alt="Night shore wallpaper blended for the phone dock, 13 December 2026" loading="lazy">
-          <figcaption>
-            <span class="caption">Dock-blend edition &mdash; 13 Dec 2026</span>
-            <a class="download" href="images/shore-dock-blend.webp" download>Download full image</a>
-          </figcaption>
-        </figure>
+            <div class="slide">
+              <figure>
+                <img src="images/shore-almanac-first.webp" alt="The first Shore Almanac wallpaper, 13 December 2026" loading="lazy">
+                <figcaption>
+                  <span class="caption">The first Shore Almanac wallpaper &mdash; 13 Dec 2026</span>
+                  <a class="download" href="images/shore-almanac-first.webp" download>Download full image</a>
+                </figcaption>
+              </figure>
+            </div>
 
+            <div class="slide">
+              <figure>
+                <img src="images/shore-dock-blend.webp" alt="Night shore wallpaper blended for the phone dock, 13 December 2026" loading="lazy">
+                <figcaption>
+                  <span class="caption">Dock-blend edition &mdash; 13 Dec 2026</span>
+                  <a class="download" href="images/shore-dock-blend.webp" download>Download full image</a>
+                </figcaption>
+              </figure>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn" id="prev" aria-label="Previous shore">&#8249;</button>
+          <div class="counter" id="counter">1 / 5</div>
+          <button class="nav-btn" id="next" aria-label="Next shore">&#8250;</button>
+        </div>
+
+        <div class="thumbs" id="thumbs"></div>
       </div>
     </section>
 
@@ -213,5 +295,60 @@
   </footer>
 
 </div>
+
+<script>
+  (function () {
+    var track = document.getElementById('track');
+    var slides = track.children;
+    var total = slides.length;
+    var counter = document.getElementById('counter');
+    var thumbs = document.getElementById('thumbs');
+    var current = 0;
+
+    for (var i = 0; i < total; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        var im = document.createElement('img');
+        im.src = slides[idx].querySelector('img').getAttribute('src');
+        im.alt = '';
+        b.appendChild(im);
+        b.setAttribute('aria-label', 'Go to shore ' + (idx + 1));
+        b.addEventListener('click', function () { go(idx); });
+        thumbs.appendChild(b);
+      })(i);
+    }
+
+    function render() {
+      track.style.transform = 'translateX(' + (-current * 100) + '%)';
+      counter.textContent = (current + 1) + ' / ' + total;
+      for (var j = 0; j < thumbs.children.length; j++) {
+        thumbs.children[j].classList.toggle('active', j === current);
+      }
+    }
+    function go(n) { current = ((n % total) + total) % total; render(); }
+    function step(d) { go(current + d); }
+
+    document.getElementById('prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('next').addEventListener('click', function () { step(1); });
+
+    var startX = null;
+    var stage = document.querySelector('.stage');
+    stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      startX = null;
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    render();
+  })();
+</script>
+
 </body>
 </html>
