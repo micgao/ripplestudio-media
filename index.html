@@ -33,18 +33,31 @@
   }
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
   header{
-    text-align:center;
-    padding:18px 16px 22px;
-  }
-  .moon{
     position:sticky;
-    top:14px;
+    top:0;
     z-index:10;
-    pointer-events:none;
-    width:54px;height:54px;margin:26px auto 14px;border-radius:50%;
+    text-align:center;
+    padding:26px 16px 22px;
+    transition:padding .35s ease, background .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.stuck{
+    padding:10px 16px 12px;
+    background:linear-gradient(180deg, rgba(8,10,28,.94), rgba(8,10,28,.88));
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom-color:var(--border);
+  }
+  header.stuck .subtitle, header.stuck .rule{display:none}
+  header.stuck h1{font-size:1.35rem}
+  header h1{transition:font-size .35s ease}
+  .moon{
+    width:54px;height:54px;margin:0 auto 14px;border-radius:50%;
     background:radial-gradient(circle at 38% 34%, #fffbe9, var(--moon) 55%, #d9cfa5);
     box-shadow:0 0 44px 10px rgba(242,234,208,.22), 0 0 120px 30px rgba(185,196,255,.10);
+    transition:width .35s ease, height .35s ease, margin .35s ease;
   }
+  header.stuck .moon{width:28px;height:28px;margin:0 auto 6px}
   h1{
     margin:0;
     font-size:clamp(2rem, 5vw, 3.1rem);
@@ -200,9 +213,9 @@
 <body>
 <div class="wrap">
 
-  <div class="moon" aria-hidden="true"></div>
-
-  <header>
+  <div id="sentinel" aria-hidden="true"></div>
+  <header id="masthead">
+    <div class="moon" aria-hidden="true"></div>
     <h1>ripplestudio<span class="tld">.media</span></h1>
     <p class="subtitle">A media archive: one shore, painted daily</p>
     <div class="rule" aria-hidden="true"></div>
@@ -303,6 +316,15 @@
 
 <script>
   (function () {
+    var masthead = document.getElementById('masthead');
+    var sentinel = document.getElementById('sentinel');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        masthead.classList.toggle('stuck', !entries[0].isIntersecting);
+      }, { threshold: 0 });
+      io.observe(sentinel);
+    }
+
     var track = document.getElementById('track');
     var slides = track.children;
     var total = slides.length;
