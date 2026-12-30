@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The Shore — a display</title>
+<style>
+  :root{
+    --ink:#e9ecf7;
+    --muted:#a7abd0;
+    --moon:#f2ead0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#070a1d}
+  body{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+  canvas#sea{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .layer{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
+  .top{padding:5.5vh 6vw 0;text-align:left}
+  .clock{font-size:15vh;line-height:.95;font-weight:normal;letter-spacing:.01em;color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .dateline{margin-top:1.2vh;font-size:3.4vh;color:var(--moon);font-style:italic;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+  .weather{margin-top:.6vh;font-size:2.7vh;color:var(--muted);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .spacer{flex:1}
+  .canucks{
+    padding:0 6vw 2.2vh;text-align:left;font-size:2.6vh;color:var(--ink);
+    text-shadow:0 1px 12px rgba(0,0,0,.65)
+  }
+  .canucks .rec{color:var(--muted)}
+  .novastrip{
+    border-top:1px solid rgba(233,236,247,.18);
+    padding:1.4vh 6vw 1.8vh;font-size:2.2vh;color:var(--muted);
+    display:flex;justify-content:space-between;gap:16px;
+    background:linear-gradient(to top, rgba(4,6,18,.55), rgba(4,6,18,0));
+  }
+  .novastrip .house{color:var(--ink);font-style:italic}
+  #fsbtn{
+    position:fixed;left:18px;bottom:64px;z-index:5;pointer-events:auto;
+    width:64px;height:64px;border-radius:50%;
+    border:1px solid rgba(233,236,247,.35);background:rgba(10,13,34,.45);
+    color:var(--muted);font-size:26px;line-height:1;cursor:pointer;
+  }
+  #fsbtn:active{background:rgba(30,36,80,.7);color:var(--ink)}
+</style>
+</head>
+<body>
+<canvas id="sea"></canvas>
+
+<div class="layer">
+  <div class="top">
+    <div class="clock" id="clock">--:--</div>
+    <div class="dateline" id="dateline">the shore</div>
+    <div class="weather" id="weather">Longueuil · …</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="canucks" id="canucks"></div>
+  <div class="novastrip">
+    <span><span class="house">Nova House</span> · across the desk, on ellis</span>
+    <span id="novastate">the lamp is lit</span>
+  </div>
+</div>
+
+<button id="fsbtn" title="fullscreen">⛶</button>
+
+<script>
+"use strict";
+/* ---------- config: facts baked at build time, refreshed by hand ---------- */
+const FACTS = {
+  canucksLast: "Kings 3 — Canucks 2 · Mon 28 Dec",
+  canucksRecord: "8-30-2",
+  canucksNext: "Host Seattle Kraken · Wed 30 Dec · 9:30 PM ET"
+};
+
+/* ---------- clock ---------- */
+const clockEl = document.getElementById('clock');
+const dateEl  = document.getElementById('dateline');
+function tick(){
+  const now = new Date();
+  const hh = now.getHours(), mm = String(now.getMinutes()).padStart(2,'0');
+  clockEl.textContent = hh + ":" + mm;
+  dateEl.textContent = now.toLocaleDateString('en-CA',
+    {weekday:'long', month:'long', day:'numeric'}) + " · Longueuil";
+}
+tick(); setInterval(tick, 10000);
+
+/* ---------- weather: live from Open-Meteo, baked fallback ---------- */
+const wxEl = document.getElementById('weather');
+const WMO = {0:"clear",1:"mostly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"fog",
+  51:"light drizzle",53:"drizzle",55:"drizzle",56:"freezing drizzle",57:"freezing drizzle",
+  61:"light rain",63:"rain",65:"heavy rain",66:"freezing rain",67:"freezing rain",
+  71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light showers",
+  81:"showers",82:"violent showers",85:"snow showers",86:"snow showers",
+  95:"thunderstorm",96:"thunderstorm, hail",99:"thunderstorm, hail"};
+function wxText(cur, hi, lo, code){
+  const c = Math.round(cur), h = Math.round(hi), l = Math.round(lo);
+  return "Longueuil · " + c + "° · " + (WMO[code]||"") + " · high " + h + "° · low " + l + "°";
+}
+wxEl.textContent = wxText(-1.1, 0.3, -3.2, 75);
+fetch("https://api.open-meteo.com/v1/forecast?latitude=45.5311&longitude=-73.5186&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FToronto")
+  .then(r => r.json())
+  .then(d => { wxEl.textContent = wxText(d.current.temperature_2m,
+      d.daily.temperature_2m_max[0], d.daily.temperature_2m_min[0], d.current.weather_code); })
+  .catch(()=>{});
+setInterval(()=>location.reload(), 1000*60*60); // hourly refresh of everything
+
+/* ---------- canucks ---------- */
+const ck = document.getElementById('canucks');
+ck.innerHTML = "Canucks · " + FACTS.canucksLast +
+  " <span class='rec'>· " + FACTS.canucksRecord + "</span>" +
+  (FACTS.canucksNext ? "<br>Next · " + FACTS.canucksNext : "");
+
+/* ---------- the sea ---------- */
+const cv = document.getElementById('sea'), ctx = cv.getContext('2d');
+let W, H, stars = [];
+function size(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  stars = [];
+  for (let i=0;i<110;i++) stars.push({x:Math.random()*W, y:Math.random()*H*0.42,
+    r:Math.random()*1.3+0.3, p:Math.random()*Math.PI*2});
+}
+size(); addEventListener('resize', size);
+
+function moonPhase(d){
+  // synodic approximation; 0=new, 0.5=full
+  const synodic = 29.530588853;
+  const known = Date.UTC(2000,0,6,18,14)/86400000;
+  const days = d.getTime()/86400000 - known;
+  return ((days % synodic) + synodic) % synodic / synodic;
+}
+
+function draw(t){
+  const s = t/1000;
+  const sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#060818'); sky.addColorStop(0.45,'#0d1233');
+  sky.addColorStop(0.62,'#1a2150'); sky.addColorStop(1,'#0a0e28');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+
+  // stars
+  for (const st of stars){
+    const tw = 0.55 + 0.45*Math.sin(s*0.7 + st.p);
+    ctx.globalAlpha = 0.75*tw;
+    ctx.fillStyle = '#dfe6ff';
+    ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // moon — kept whole, inside the top of the frame
+  const mx = W*0.78, my = H*0.16, mr = Math.min(W,H)*0.055;
+  const glow = ctx.createRadialGradient(mx,my,mr*0.5, mx,my,mr*4.2);
+  glow.addColorStop(0,'rgba(242,234,208,0.30)'); glow.addColorStop(1,'rgba(242,234,208,0)');
+  ctx.fillStyle = glow; ctx.fillRect(mx-mr*4.2, my-mr*4.2, mr*8.4, mr*8.4);
+  ctx.fillStyle = '#f2ead0';
+  ctx.beginPath(); ctx.arc(mx,my,mr,0,7); ctx.fill();
+  const ph = moonPhase(new Date());
+  const off = Math.cos(ph*Math.PI*2) * mr * 1.6;
+  ctx.fillStyle = '#0a0e2c';
+  ctx.beginPath(); ctx.arc(mx+off, my-mr*0.12, mr*0.94, 0, 7); ctx.fill();
+
+  // sea — layered slow waves, moon glitter under the moon
+  const horizon = H*0.60;
+  const layers = [
+    {amp:5,  len:0.006, sp:0.16, col:'#141b47', y:0},
+    {amp:7,  len:0.004, sp:-0.11, col:'#10163a', y:10},
+    {amp:9,  len:0.003, sp:0.07, col:'#0b1030', y:22}
+  ];
+  for (const L of layers){
+    ctx.fillStyle = L.col;
+    ctx.beginPath(); ctx.moveTo(0,H);
+    for (let x=0;x<=W;x+=6){
+      const y = horizon + L.y + Math.sin(x*L.len + s*L.sp)*L.amp
+              + Math.sin(x*L.len*2.7 + s*L.sp*1.6)*L.amp*0.35;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  }
+  // glitter path
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  for (let i=0;i<46;i++){
+    const gy = horizon + 14 + Math.random()*(H-horizon-30);
+    const spread = (gy-horizon)*0.55 + 8;
+    const gx = mx + (Math.random()-0.5)*spread;
+    const gw = 4 + Math.random()*22 * (0.5 + 0.5*Math.sin(s*1.3 + i));
+    ctx.fillStyle = 'rgba(242,234,208,0.20)';
+    ctx.fillRect(gx-gw/2, gy, gw, 1.4);
+  }
+  ctx.restore();
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- fullscreen (button sits on the working left half) ---------- */
+document.getElementById('fsbtn').addEventListener('click', ()=>{
+  const el = document.documentElement;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (el.requestFullscreen) el.requestFullscreen();
+});
+</script>
+</body>
+</html>
